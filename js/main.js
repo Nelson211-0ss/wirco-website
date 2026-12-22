@@ -1,5 +1,21 @@
 // WIRCO site interactions
 (function () {
+  // Preloader: hide once the page has loaded (never longer than 4s)
+  const pre = document.getElementById('preloader');
+  if (pre) {
+    const start = Date.now();
+    let seen = false; try { seen = !!sessionStorage.getItem('wircoSeen'); } catch (e) {}
+    const minShow = seen ? 250 : 700; // shorter on repeat page loads
+    let hidden = false;
+    const hide = () => {
+      if (hidden) return;
+      hidden = true;
+      try { sessionStorage.setItem('wircoSeen', '1'); } catch (e) {}
+      setTimeout(() => { pre.classList.add('is-done'); setTimeout(() => pre.remove(), 700); }, Math.max(0, minShow - (Date.now() - start)));
+    };
+    if (document.readyState === 'complete') hide(); else window.addEventListener('load', hide);
+    setTimeout(hide, 4000);
+  }
   // Header: transparent over the hero, solid once the page scrolls
   const header = document.querySelector('.header');
   const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 120);
