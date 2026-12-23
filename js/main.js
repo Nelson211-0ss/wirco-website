@@ -16,6 +16,20 @@
     if (document.readyState === 'complete') hide(); else window.addEventListener('load', hide);
     setTimeout(hide, 4000);
   }
+  // Copy buttons (bank details)
+  document.querySelectorAll('.copy-btn').forEach(btn => {
+    btn.addEventListener('click', async () => {
+      const text = btn.dataset.copy;
+      try { await navigator.clipboard.writeText(text); }
+      catch (e) {
+        const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select();
+        try { document.execCommand('copy'); } catch (e2) {} t.remove();
+      }
+      const old = btn.textContent; btn.textContent = 'Copied';
+      setTimeout(() => { btn.textContent = old; }, 1500);
+    });
+  });
+
   // Header: transparent over the hero, solid once the page scrolls
   const header = document.querySelector('.header');
   const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 120);

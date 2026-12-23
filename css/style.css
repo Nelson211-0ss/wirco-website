@@ -1022,3 +1022,16 @@ html { scroll-padding-top: 110px; }
   .mega-intro p { margin-bottom: 10px; }
   .mega-all { margin-top: 0; }
 }
+
+/* ---------- Bank transfer details ---------- */
+.bank-intro { margin: 6px 0 18px; color: var(--muted); }
+.bank-table { margin: 0; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: #fff; }
+.bank-table > div { display: grid; grid-template-columns: 9.5rem 1fr; border-top: 1px solid var(--line); }
+.bank-table > div:first-child { border-top: 0; }
+.bank-table dt { padding: 13px 16px; font-weight: 700; color: var(--navy); background: var(--cream); }
+.bank-table dd { margin: 0; padding: 13px 16px; word-break: break-word; }
+.bank-val { font-weight: 700; letter-spacing: .03em; }
+.copy-btn { margin-left: 10px; padding: 3px 12px; border: 1px solid var(--navy); border-radius: 999px; background: transparent; color: var(--navy); font: 700 .75rem var(--body, inherit); cursor: pointer; }
+.copy-btn:hover, .copy-btn:focus-visible { background: var(--navy); color: #fff; }
+.bank-card .form-note a { color: var(--orange, var(--navy)); font-weight: 700; text-decoration: underline; }
+@media (max-width: 560px) { .bank-table > div { grid-template-columns: 1fr; } .bank-table dt { padding-bottom: 4px; background: transparent; } .bank-table dd { padding-top: 0; } }
