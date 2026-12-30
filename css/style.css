@@ -115,12 +115,13 @@ p { margin: 0 0 1em; }
 }
 .topbar-social a:hover { background: var(--orange); }
 .topbar-social svg { width: 13px; height: 13px; }
-@media (max-width: 900px) { .topbar-contact .tb-address { display: none; } }
+@media (max-width: 1100px) { .topbar-contact .tb-address { display: none; } }
+@media (max-width: 900px) { .topbar-contact .tb-phone-3 { display: none; } }
 @media (max-width: 720px) {
   .topbar { font-size: .78rem; }
   .topbar-inner { justify-content: center; }
   .topbar-social { display: none; }
-  .topbar-contact .tb-phone-2 { display: none; }
+  .topbar-contact .tb-phone-2, .topbar-contact .tb-phone-3 { display: none; }
   .topbar-contact { justify-content: center; gap: 6px 18px; }
 }
 
@@ -1151,3 +1152,17 @@ html { scroll-padding-top: 110px; }
   .ab-quote { padding: 32px 24px; }
   .ab-acc ul { padding-left: 20px; }
 }
+
+/* ---------- Big photo frames (health and nutrition) ---------- */
+.health-feature { display: grid; gap: 40px; }
+.big-frames { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; max-width: 980px; margin-inline: auto; width: 100%; }
+.big-frame { margin: 0; background: #fff; padding: 12px; border-radius: var(--radius-lg); border: 1px solid var(--line); }
+.big-frame img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--radius); }
+.health-text { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+.health-text .ticks { margin-bottom: 0; }
+@media (max-width: 800px) {
+  .big-frames { gap: 14px; }
+  .big-frame { padding: 8px; }
+  .health-text { grid-template-columns: 1fr; gap: 12px; }
+}
+.split-block + .health-feature, .health-feature + .split-block { margin-top: 96px; }
